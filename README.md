@@ -12,7 +12,9 @@ npm run start:dev
 
 Abre [la lista de tareas](http://localhost:3000) en el navegador. El servidor se reinicia cuando guardas cambios en TypeScript. Para ver cambios en `public/`, recarga la página. Usa `Ctrl+C` para detener el servidor.
 
-La lista es local y compartida por las pestañas que abras. No hay cuentas de usuario. SQLite crea `tasks.sqlite` en la raíz del proyecto y conserva tus tareas entre reinicios. Puedes cambiar el archivo con la variable `TASKS_DB` y el puerto con `PORT`.
+Para cambiar el puerto, escribe `PORT=3001` en un archivo `.env` junto a `package.json`. Reinicia el servidor y abre [http://localhost:3001](http://localhost:3001). Si ya definiste `PORT` en la terminal, ese valor tiene prioridad. Sin `PORT`, la aplicación usa el puerto 3000.
+
+La lista es local y compartida por las pestañas que abras. No hay cuentas de usuario. SQLite crea `tasks.sqlite` en la raíz del proyecto y conserva tus tareas entre reinicios. Puedes cambiar el archivo con la variable `TASKS_DB` en el mismo `.env`.
 
 ## Tu primer experimento
 
