@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mis tareas · Aprende NestJS</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="icon" href="/check.svg" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container">
+        <div class="brand">
+          <img src="/check.svg" width="36" height="36" alt="" />
+          Todo <span>NestJS</span>
+        </div>
+        <button id="guide-open" class="outline">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14" />
+          </svg>
+          Guía rápida
+        </button>
+      </div>
+    </header>
+    <main class="container">
+      <section class="paper" aria-labelledby="heading">
+        <h1 id="heading">Mis tareas</h1>
+        <p class="intro">Organiza tu lista y mira cómo responde NestJS.</p>
+        <form id="create">
+          <input id="title" aria-label="Nueva tarea" maxlength="120"
+            placeholder="¿Qué tienes que hacer?" autocomplete="off" required />
+          <button type="submit" class="primary">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+            Agregar
+          </button>
+        </form>
+        <p id="error" role="alert" hidden></p>
+        <div class="filters" role="group" aria-label="Filtrar por estado">
+          <button data-filter="" aria-pressed="true">Todas</button>
+          <button data-filter="false" aria-pressed="false">Pendientes</button>
+          <button data-filter="true" aria-pressed="false">Completadas</button>
+        </div>
+        <ul id="tasks" aria-label="Tareas"></ul>
+        <div id="empty" hidden>
+          <img src="/empty.svg" alt="" width="172" height="134" />
+          <h2 id="empty-title"></h2>
+          <button id="example" class="link">Crear una tarea de ejemplo</button>
+        </div>
+        <footer>
+          <span id="count" role="status">Cargando tareas…</span>
+          <a href="#inspector">Ver respuesta ↓</a>
+        </footer>
+      </section>
+
+      <aside id="inspector" aria-label="Inspector de API">
+        <section class="console">
+          <h2>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 6 6 6-6 6m9 0h7" /></svg>
+            Inspector de API
+          </h2>
+          <div class="route" role="status">
+            <strong id="method"></strong>
+            <code id="path"></code>
+            <span id="status"></span>
+          </div>
+          <div class="tabs" role="group" aria-label="Contenido HTTP">
+            <button data-tab="response" aria-pressed="true">Respuesta</button>
+            <button data-tab="request" aria-pressed="false">Petición</button>
+          </div>
+          <pre id="json" tabindex="0" aria-label="Contenido HTTP"></pre>
+        </section>
+        <section class="lesson" aria-live="polite">
+          <h2>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9zm1 4h4" />
+            </svg>
+            Dentro de NestJS
+          </h2>
+          <code id="handler"></code>
+          <p id="explanation"></p>
+          <button id="invalid" class="link">Probar un error 400 →</button>
+        </section>
+      </aside>
+    </main>
+
+    <template id="row">
+      <li>
+        <label><input type="checkbox" /><span></span></label>
+        <button class="edit icon" aria-label="Editar tarea" title="Editar tarea">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m4 16 12-12a2.8 2.8 0 0 1 4 4L8 20l-5 1zM14 6l4 4" />
+          </svg>
+        </button>
+        <button class="delete icon" aria-label="Eliminar tarea" title="Eliminar tarea">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7" />
+          </svg>
+        </button>
+      </li>
+    </template>
+
+    <dialog id="editor" aria-labelledby="edit-title">
+      <h2 id="edit-title">Editar tarea</h2>
+      <form id="edit-form">
+        <input id="new-title" aria-label="Título" maxlength="120" required />
+        <p role="alert" hidden></p>
+        <div class="actions">
+          <button type="button" class="outline" data-close>Cancelar</button>
+          <button class="primary">Guardar</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="confirmation" aria-labelledby="delete-title">
+      <h2 id="delete-title">¿Eliminar esta tarea?</h2>
+      <p id="delete-name"></p>
+      <div class="actions">
+        <button class="outline" data-close autofocus>Cancelar</button>
+        <button class="primary" id="confirm-delete">Eliminar</button>
+      </div>
+    </dialog>
+    <dialog id="guide" aria-labelledby="guide-title">
+      <h2 id="guide-title">Sigue una petición en NestJS</h2>
+      <ol>
+        <li><b>Agrega una tarea.</b> Mira el JSON que enviaste en «Petición» y compara la «Respuesta». El servidor asigna el id y el estado inicial.</li>
+        <li><b>Marca la casilla.</b> Con <code>PATCH</code> envías solo el cambio de estado. Filtra las pendientes para ver cómo funciona <code>@Query()</code>.</li>
+        <li><b>Edita el título.</b> Al abrir el editor se consulta una sola tarea por su id. Al guardar se actualiza esa misma tarea.</li>
+        <li><b>Prueba un error 400.</b> El botón del inspector envía un título vacío. El pipe de validación lo rechaza antes de llegar al servicio.</li>
+      </ol>
+      <div class="actions"><button class="primary" data-close>Entendido</button></div>
+    </dialog>
+  </body>
+</html>
